@@ -90,7 +90,6 @@ class AttestasjonRepository(
                                                 AND ANDRESTATUSER.DATO_FOM >= STATUSNY.DATO_FOM
                                                 AND ANDRESTATUSER.TIDSPKT_REG > KORRANNUOPPH.TIDSPKT_REG))
               AND L.OPPDRAGS_ID = :OPPDRAGSID
-              AND DATE(L.TIDSPKT_REG) > '2026-06-01'
             ORDER BY KODE_KLASSE, LINJE_ID, DATO_VEDTAK_FOM;
             """.trimIndent()
 
@@ -382,7 +381,8 @@ class AttestasjonRepository(
                 JOIN ValidLinjeStatus STATUSNY ON STATUSNY.OPPDRAGS_ID = L.OPPDRAGS_ID AND STATUSNY.LINJE_ID = L.LINJE_ID
                 JOIN T_OPPDRAG_STATUS OS ON OS.OPPDRAGS_ID = O.OPPDRAGS_ID
                 JOIN LatestOppdragStatus LOS ON OS.OPPDRAGS_ID = LOS.OPPDRAGS_ID AND OS.TIDSPKT_REG = LOS.MaxTIDSPKT_REG
-                ${attestert?.let { " WHERE L.ATTESTERT = '${if (it) "J" else "N"}'" } ?: ""}    
+                WHERE CAST(L.TIDSPKT_REG AS DATE) > CAST('2026-06-01' AS DATE)
+                ${attestert?.let { " AND L.ATTESTERT = '${if (it) "J" else "N"}'" } ?: ""}
             """.trimIndent(),
         )
         return Pair(sqlBuilder.toString(), parameterMap)
