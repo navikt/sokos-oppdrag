@@ -90,6 +90,7 @@ class AttestasjonRepository(
                                                 AND ANDRESTATUSER.DATO_FOM >= STATUSNY.DATO_FOM
                                                 AND ANDRESTATUSER.TIDSPKT_REG > KORRANNUOPPH.TIDSPKT_REG))
               AND L.OPPDRAGS_ID = :OPPDRAGSID
+              AND DATE(L.TIDSPKT_REG) > '2026-06-01'
             ORDER BY KODE_KLASSE, LINJE_ID, DATO_VEDTAK_FOM;
             """.trimIndent()
 
