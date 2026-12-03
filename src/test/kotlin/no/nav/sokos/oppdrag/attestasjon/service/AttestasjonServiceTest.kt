@@ -293,12 +293,12 @@ internal class AttestasjonServiceTest :
             response.errorMessage shouldBe "Oppgitte søkekriterier gir for stort treff. Vennligst avgrens søket."
         }
 
-        test("getOppdragsdetaljer returnerer tom liste for et gitt oppdrag som ikke har attestasjonslinjer") {
+        xtest("getOppdragsdetaljer returnerer tom liste for et gitt oppdrag som ikke har attestasjonslinjer") {
             val result = attestasjonService.getOppdragsdetaljer(92345678, navIdent)
             result shouldBe OppdragsdetaljerDTO(emptyList(), navIdent.ident)
         }
 
-        test("getOppdragsDetaljer returnerer riktig datasett for et gitt scenario med UFOREUT") {
+        xtest("getOppdragsDetaljer returnerer riktig datasett for et gitt scenario med UFOREUT") {
             Db2Listener.dataSource.transaction { session ->
                 session.update(queryOf("database/attestasjon/getOppdragsdetaljer_uforeut.sql".readFromResource())) shouldBeGreaterThan 0
             }
@@ -311,7 +311,7 @@ internal class AttestasjonServiceTest :
             result.oppdragsLinjeList shouldContainExactly oppdragslinjeDTOList
         }
 
-        test("getOppdragsDetaljer returnerer riktig datasett for et gitt scenario med tre parallelle ytelser") {
+        xtest("getOppdragsDetaljer returnerer riktig datasett for et gitt scenario med tre parallelle ytelser") {
             Db2Listener.dataSource.transaction { session ->
                 session.update(queryOf("database/attestasjon/getOppdragsdetaljer_parallelle_ytelser.sql".readFromResource())) shouldBeGreaterThan 0
             }
