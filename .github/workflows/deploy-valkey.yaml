@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # ratchet:step-security/harden-runner@v2.23.0
+       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # ratchet:step-security/harden-runner@v2.24.0
          with:
           egress-policy: audit
 
@@ -31,7 +31,7 @@ jobs:
 
        - name: Build Valkey-image and push to GAR
          id: docker-build-push
-         uses: nais/docker-build-push@6394144a53cad0332745f24a8302f5efaf81719a # ratchet:nais/docker-build-push@v1.0.0
+         uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # ratchet:nais/docker-build-push@v1.0.1
          with:
            team: okonomi
            dockerfile: .nais/valkey/Dockerfile
@@ -46,7 +46,7 @@ jobs:
       deployments: write
     needs: [ build-push-valkey-image ]
     name: Deploy valkey to dev-fss-q1
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.5
     with:
       cluster: dev-fss
       resource: .nais/valkey/valkey-q1.yaml
@@ -60,7 +60,7 @@ jobs:
       deployments: write
     needs: [ build-push-valkey-image, deploy-dev-q1 ]
     name: Deploy valkey to dev-fss-qx
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.5
     with:
       cluster: dev-fss
       resource: .nais/valkey/valkey-qx.yaml
@@ -74,7 +74,7 @@ jobs:
       deployments: write
     needs: [ build-push-valkey-image, deploy-dev-q1, deploy-dev-qx ]
     name: Deploy valkey to prod-fss
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.5
     with:
       cluster: prod-fss
       resource: .nais/valkey/valkey-prod.yaml

@@ -31,7 +31,7 @@ jobs:
     permissions:
       contents: read
     name: Build and test
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-test-app.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-test-app.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-test-app.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-test-app.yaml@v1.1.5
     with:
       upload-artifact: true
 
@@ -39,7 +39,7 @@ jobs:
     permissions:
       contents: write
     name: Submit dependency graph
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-dependency-submission.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-dependency-submission.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-dependency-submission.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-dependency-submission.yaml@v1.1.5
 
   build-push-image-dev:
     permissions:
@@ -47,7 +47,7 @@ jobs:
       id-token: write
     needs: [build-and-test]
     name: Build push dev image
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@v1.1.5
     secrets: inherit
     with:
       image-suffix: "dev"
@@ -60,7 +60,7 @@ jobs:
       id-token: write
     needs: [build-and-test]
     name: Build push prod image
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/gradle-build-push-image.yaml@v1.1.5
     secrets: inherit
     with:
       dockerfile: "./.nais/prod/Dockerfile"
@@ -74,7 +74,7 @@ jobs:
       deployments: write
     needs: [build-push-image-dev]
     name: Deploy to dev-fss-q1
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.5
     with:
       cluster: dev-fss
       resource: .nais/dev/naiserator-q1.yaml
@@ -88,7 +88,7 @@ jobs:
       deployments: write
     needs: [build-push-image-dev]
     name: Deploy to dev-fss-qx
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.5
     with:
       cluster: dev-fss
       resource: .nais/dev/naiserator-qx.yaml
@@ -102,7 +102,7 @@ jobs:
       deployments: write
     needs: [build-push-image-prod, deploy-dev-q1, deploy-dev-qx]
     name: Deploy to prod-fss
-    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@f76a78f10742990ced901927ed5113f6a0803961 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.4
+    uses: navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@c7da1ffc9287213e024b493cebf9480bcd540b63 # ratchet:navikt/beregningsplattform-gha-workflows/.github/workflows/nais-deploy.yaml@v1.1.5
     with:
       cluster: prod-fss
       resource: .nais/prod/naiserator-prod.yaml
