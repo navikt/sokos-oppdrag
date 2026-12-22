@@ -162,7 +162,7 @@ dependencies {
     testImplementation("com.h2database:h2:$h2Version")
     testImplementation("org.apache.activemq:artemis-jakarta-server:$activemqVersion")
 
-    // Sårbarheter
+    // Sårbarheter i prosjektavhengigheter. Se buildscript for Gradle-pluginene.
     implementation(platform("io.netty:netty-bom:4.2.22.Final")) {
         because("Align Netty modules on the latest stable patch release")
     }
