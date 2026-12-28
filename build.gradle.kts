@@ -46,15 +46,15 @@ val ktorVersion = "3.6.3"
 
 // Serialization
 val kotlinxSerializationVersion = "1.13.0"
-val kotlinxDatetimeVersion = "0.8.0-0.6.x-compat"
+val kotlinxDatetimeVersion = "0.9.0-0.6.x-compat"
 val kotlinxCoroutinesVersion = "1.11.0"
 
 // Monitorering
-val micrometerVersion = "1.18.0"
+val micrometerVersion = "1.18.1"
 
 // Logging
 val kotlinLoggingVersion = "3.0.5"
-val logbackVersion = "1.6.8"
+val logbackVersion = "1.6.10"
 val logstashVersion = "9.0"
 
 // Config
@@ -63,7 +63,7 @@ val natpryceVersion = "1.6.10.0"
 // Database
 val hikariVersion = "7.1.0"
 val db2JccVersion = "12.1.5.0"
-val kotliqueryVersion = "2.1.2"
+val kotliqueryVersion = "2.1.5"
 
 // GraphQL
 val graphqlClientVersion = "11.1.0"
@@ -82,13 +82,13 @@ val glassfishJaxbVersion = "4.0.10"
 val ibmMqVersion = "10.0.1.0"
 
 // Test
-val kotestVersion = "6.2.7"
-val wiremockVersion = "3.13.2"
+val kotestVersion = "6.3.0"
+val wiremockVersion = "3.13.3"
 val mockOAuth2ServerVersion = "7.0.1"
 val mockkVersion = "1.14.13"
 val swaggerRequestValidatorVersion = "3.0.0"
 val testcontainersVersion = "2.0.5"
-val h2Version = "2.5.252"
+val h2Version = "2.6.260"
 val activemqVersion = "2.57.0"
 
 dependencies {
