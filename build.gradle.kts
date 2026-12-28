@@ -84,7 +84,7 @@ val ibmMqVersion = "10.0.1.0"
 // Test
 val kotestVersion = "6.3.0"
 val wiremockVersion = "3.13.3"
-val mockOAuth2ServerVersion = "7.0.1"
+val mockOAuth2ServerVersion = "8.1.0"
 val mockkVersion = "1.14.13"
 val swaggerRequestValidatorVersion = "3.0.0"
 val testcontainersVersion = "2.0.5"
