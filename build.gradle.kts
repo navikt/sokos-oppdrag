@@ -42,7 +42,7 @@ repositories {
 }
 
 // Ktor
-val ktorVersion = "3.6.2"
+val ktorVersion = "3.6.3"
 
 // Serialization
 val kotlinxSerializationVersion = "1.13.0"
