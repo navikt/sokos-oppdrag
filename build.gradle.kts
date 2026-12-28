@@ -11,7 +11,7 @@ plugins {
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.serialization") version "2.5.0"
     id("com.expediagroup.graphql") version "11.1.0"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("org.openapi.generator") version "7.28.0"
 
